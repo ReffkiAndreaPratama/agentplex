@@ -11,6 +11,7 @@ from .install import ALLOW_UNVERIFIED, install_agent, install_skill
 from .provider import list_free_models, set_provider
 from .registry import agents, find_provider, load_registry, providers, skills
 from .scaffold import new_project
+from .sync import sync as agent_sync, update as agent_update, uninstall as agent_uninstall
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -64,6 +65,17 @@ def build_parser() -> argparse.ArgumentParser:
     env = sub.add_parser("env", help="show example env for a provider")
     env.add_argument("name")
 
+    syncp = sub.add_parser("sync", help="git sync config; never syncs secrets")
+    syncp.add_argument("--dir", default=".")
+    syncp.add_argument("--remote", default="")
+    syncp.add_argument("--agent", default="")
+    syncp.add_argument("--provider", default="")
+    syncp.add_argument("--profile", default="full")
+    up = sub.add_parser("update", help="update an agent")
+    up.add_argument("name")
+    un = sub.add_parser("uninstall", help="uninstall an agent")
+    un.add_argument("name")
+    un.add_argument("--dry-run", action="store_true")
     sub.add_parser("registry", help="print registry path/info")
     return p
 
@@ -140,6 +152,15 @@ def main(argv=None) -> int:
         print(f"OPENAI_API_KEY=<your-key>")
         print(f"MODEL=<model-id>  # free model ids from GET /v1/models; not guaranteed")
         return 0
+
+    if args.cmd == "sync":
+        return agent_sync(args.dir, remote=args.remote or None, agent=args.agent, provider=args.provider, profile=args.profile)
+
+    if args.cmd == "update":
+        return agent_update(args.name, registry=reg)
+
+    if args.cmd == "uninstall":
+        return agent_uninstall(args.name, registry=reg, dry_run=args.dry_run)
 
     if args.cmd == "registry":
         print("bundled registry: agentplex/registry.toml")
