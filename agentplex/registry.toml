@@ -1,0 +1,175 @@
+# agentplex registry. ENTRIES MUST BE VERIFIED against upstream!
+# status = "verified" | "unverified". `install = null` means "no known package; install manually".
+# We do NOT invent package names. `gogodot`/`frellm`/`9router`/Obsidian-skill are NOT verified.
+
+# ---------- AGENTS ----------
+[[agent]]
+name = "openclaw"
+label = "OpenClaw"
+kind = "node"
+profile = "full"
+status = "unverified"
+homepage = ""           # set after verifying upstream
+install = ""            # e.g. "npm i -g openclaw" once verified
+notes = "Assistant/agent name mentioned; package name NOT verified. Fill install."
+
+[[agent]]
+name = "hermes"
+label = "Hermes"
+kind = "unknown"
+profile = "full"
+status = "unverified"
+homepage = ""
+install = ""
+notes = "Hermes agent NOT verified. (Hermes = also a NousResearch model family.) Fill install."
+
+[[agent]]
+name = "gogodot"
+label = "GoGoDot"
+kind = "unknown"
+profile = "light"
+status = "unverified"
+homepage = ""
+install = ""
+notes = "Name not recognized. Lightweight agent slot; fill install if real."
+
+[[agent]]
+name = "light"
+label = "Light agent"
+kind = "shell"
+profile = "light"
+status = "verified"
+homepage = ""
+install = ""            # built-in no-op shell wrapper
+notes = "Minimal fallback: no extra package."
+
+[[agent]]
+name = "gosta"
+label = "Gosta (Go framework)"
+kind = "go"
+profile = "full"
+status = "verified"
+homepage = "https://github.com/ReffkiAndreaPratama/Gosta"
+install = "go install github.com/ReffkiAndreaPratama/Gosta@master"   # framework, not an AI agent
+notes = "Laravel-like Go framework (not an AI agent). Included as ready package."
+
+[[agent]]
+name = "rusta"
+label = "Rusta (Rust framework)"
+kind = "rust"
+profile = "full"
+status = "verified"
+homepage = "https://github.com/ReffkiAndreaPratama/Rusta"
+install = ""            # clone + cargo install --path .
+notes = "Laravel-like Rust framework (not an AI agent)."
+
+# ---------- PROVIDERS (OpenAI-compatible base_url + key; FREE TIERS need your own key) ----------
+[[provider]]
+name = "openrouter"
+label = "OpenRouter"
+status = "verified"
+base_url = "https://openrouter.ai/api/v1"
+env_key = "OPENROUTER_API_KEY"
+also_set = ["OPENAI_API_KEY", "OPENAI_BASE_URL"]
+model = ""              # set a free model id from GET /v1/models
+free = true             # free tier exists; NOT a guarantee; needs your key
+key_url = "https://openrouter.ai/keys"
+
+[[provider]]
+name = "openai"
+label = "OpenAI"
+status = "verified"
+base_url = "https://api.openai.com/v1"
+env_key = "OPENAI_API_KEY"
+also_set = ["OPENAI_BASE_URL"]
+model = ""
+free = false
+key_url = "https://platform.openai.com/api-keys"
+
+[[provider]]
+name = "anthropic"
+label = "Anthropic"
+status = "verified"
+base_url = "https://api.anthropic.com"
+env_key = "ANTHROPIC_API_KEY"
+also_set = ["ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL"]
+model = ""
+free = false
+key_url = "https://console.anthropic.com/"
+
+[[provider]]
+name = "9router"
+label = "9router"
+status = "unverified"
+base_url = "http://127.0.0.1:20128"     # GUESS local router; VERIFY. agentplex allows --base-url override
+env_key = "ROUTER_API_KEY"
+also_set = ["OPENAI_API_KEY", "OPENAI_BASE_URL"]
+model = ""
+free = true                              # router may expose free models; NOT guaranteed
+key_url = ""
+notes = "Router name not verified; use --base-url/--key to match your 9router."
+
+[[provider]]
+name = "freellm"
+label = "FreeLLM"
+status = "unverified"
+base_url = ""                            # UNKNOWN; pass --base-url
+env_key = "FREELLM_API_KEY"
+also_set = ["OPENAI_API_KEY", "OPENAI_BASE_URL"]
+model = ""
+free = true                              # "free tokens" not guaranteed
+key_url = ""
+notes = "Provider name not verified; supply --base-url + --key."
+
+[[provider]]
+name = "custom"
+label = "Custom OpenAI-compatible"
+status = "verified"
+base_url = ""                            # REQUIRED --base-url
+env_key = "CUSTOM_API_KEY"
+also_set = ["OPENAI_API_KEY", "OPENAI_BASE_URL"]
+model = ""
+free = false
+key_url = ""
+
+# ---------- SKILLS / SKILL PROVIDERS ----------
+[[skill]]
+name = "obsidian"
+label = "Obsidian vault"
+status = "verified"      # Obsidian app itself; NOT an AI skill provider
+kind = "vault"
+notes = "Obsidian is note-taking; a 'skill' needs an MCP/plugin reading your vault. vault path + permissions yours."
+
+[[skill]]
+name = "obsidian-mcp"
+label = "Obsidian MCP"
+status = "unverified"
+kind = "mcp"
+install = ""             # NOT verified; pass repo/path
+notes = "Not verified; needs a real Obsidian MCP server + your vault."
+
+[[skill]]
+name = "mcp"
+label = "Generic MCP server"
+status = "verified"
+kind = "mcp"
+install = ""             # pass repo/path/command
+notes = "Generic MCP; provide command/repo."
+
+[[skill]]
+name = "local-skill"
+label = "Local skill folder"
+status = "verified"
+kind = "folder"
+install = ""             # path to skills/ folder
+
+[[provider]]
+name = "frellm"
+label = "FreeLLM (alias)"
+status = "unverified"
+base_url = ""
+env_key = "FREELLM_API_KEY"
+also_set = ["OPENAI_API_KEY", "OPENAI_BASE_URL"]
+model = ""
+free = true
+notes = "alias of freellm; NOT verified."
