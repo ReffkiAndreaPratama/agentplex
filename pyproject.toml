@@ -15,4 +15,4 @@ agentplex = "agentplex.cli:main"
 [tool.setuptools.packages.find]
 include = ["agentplex*"]
 [tool.setuptools.package-data]
-agentplex = ["registry.toml"]
+agentplex = ["registry.toml", "py.typed"]

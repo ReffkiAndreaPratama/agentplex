@@ -137,10 +137,12 @@ def install_skill(name: str, source: str = "", dry_run: bool = False, registry: 
         dest.mkdir(parents=True, exist_ok=True)
         return _run(["git", "clone", src, str(dest)])
 
-    # shell install command
+    # NOTE: no `shell=True`. Run a simple argv command only (no shell injection).
+    # Only use sources you trust; `agentplex` does not verify arbitrary commands.
     print("running:", src)
+    import shlex
     try:
-        return subprocess.run(src, shell=True).returncode
+        return subprocess.run(shlex.split(src)).returncode
     except Exception as e:
         print("error:", e)
         return 1
